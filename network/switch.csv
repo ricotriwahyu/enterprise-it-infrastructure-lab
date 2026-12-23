@@ -1,0 +1,11 @@
+port,mode,vlan,connection
+0,dot1q,1,EDGE01 ether3 (native unused)
+1,access,10,HRD
+2,access,20,Finance
+3,access,30,IT
+4,access,40,Operations
+5,access,50,Guest
+6,access,60,Sales
+7,access,70,DC01
+8,access,70,WEB01
+9,access,70,MON01

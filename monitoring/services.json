@@ -1,0 +1,5 @@
+[
+  {"name":"WEB01 Portal", "host":"10.42.70.20", "port":8080},
+  {"name":"DC01 DNS TCP", "host":"10.42.70.10", "port":53},
+  {"name":"DC01 File share", "host":"10.42.70.10", "port":445}
+]

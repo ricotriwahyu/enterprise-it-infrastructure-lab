@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: NusaIT
+    type: file
+    options:
+      path: /etc/nusait

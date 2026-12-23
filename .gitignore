@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+results/
+.env
+*.vdi
+*.vmdk
+*.qcow2
+*.iso
+*.backup
+*.vhdx
+*.ova
+*.log
+node_modules/

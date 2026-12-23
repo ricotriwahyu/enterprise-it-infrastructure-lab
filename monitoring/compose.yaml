@@ -1,0 +1,29 @@
+name: nusait-monitor
+services:
+  exporter:
+    image: prom/blackbox-exporter:v0.27.0
+    restart: unless-stopped
+    command: ["--config.file=/etc/blackbox.yml"]
+    volumes:
+      - ./blackbox.yml:/etc/blackbox.yml:ro
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - metrics:/prometheus
+  grafana:
+    image: grafana/grafana:12.3.1
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Set GRAFANA_PASSWORD on first start}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - grafana:/var/lib/grafana
+      - ./datasource.yaml:/etc/grafana/provisioning/datasources/nusait.yaml:ro
+      - ./provider.yaml:/etc/grafana/provisioning/dashboards/nusait.yaml:ro
+      - ./dashboards:/etc/nusait:ro
+volumes:
+  metrics:
+  grafana:

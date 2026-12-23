@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NusaIT · Infrastructure Lab</title>
+    <link rel="stylesheet" href="web/style.css" />
+    <script defer src="web/lab.js"></script>
+    <script defer src="web/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <path
+              d="M4 28V8L18 16V28L32 20V8"
+              stroke="#56ebca"
+              stroke-width="6"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <path d="M18 4L27 9L18 14L9 9Z" fill="white" /></svg
+          >NusaIT
+        </div>
+        <nav aria-label="Halaman">
+          <button data-tab="overview">Ringkasan</button
+          ><button data-tab="policy">Matriks akses</button
+          ><button data-tab="proof">Bukti uji</button>
+        </nav>
+        <span class="mode"><i></i> Simulasi offline</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <div class="eyebrow">INFRASTRUCTURE LAB <span>/</span> JAKARTA HQ</div>
+          <h1>Operasi jaringan</h1>
+        </div>
+        <div class="actions">
+          <button id="reset" class="outline">Ulangi lab</button
+          ><button id="export" class="primary">Unduh laporan</button>
+        </div>
+      </div>
+      <section id="overview">
+        <div id="metrics"></div>
+        <div class="columns">
+          <div class="left">
+            <article class="map">
+              <div class="mapHead">
+                <h2>Topologi jaringan</h2>
+                <div class="legend"><i></i> Aktif <i></i> Siaga <i></i> Gangguan</div>
+              </div>
+              <div id="diagram"></div>
+              <div id="nodeInfo"></div>
+            </article>
+            <article class="timeline">
+              <div class="row">
+                <h2>Log aktivitas</h2>
+                <span id="count"></span>
+              </div>
+              <ol id="events" aria-live="polite"></ol>
+            </article>
+          </div>
+          <article id="scenarios"></article>
+        </div>
+      </section>
+      <section id="policy" hidden></section>
+      <section id="proof" hidden>
+        <article class="sheet">
+          <h2>Hasil praktik lokal</h2>
+          <p>
+            Jalankan perintah ini di folder proyek, lalu pilih berkas
+            <code>evidence.json</code> dari folder <code>results</code>.
+          </p>
+          <pre>python lab.py drill</pre>
+          <label for="file">Impor hasil uji lokal (.json)</label
+          ><input type="file" id="file" accept=".json,application/json" />
+          <div id="result" role="status"></div>
+          <p>
+            Hasil impor adalah catatan satu kali dari komputer yang menjalankan latihan. Data tidak
+            dikirim ke server. Format diperiksa, keaslian berkas tidak diverifikasi.
+          </p>
+        </article>
+        <article class="sheet">
+          <h2>Implementasi virtual</h2>
+          <p>
+            Untuk pengujian CHR, Windows Server dan Ubuntu, ikuti <code>docs/runbook.md</code> dan
+            isi <code>docs/evidence.md</code> di repo. Status VM tidak disimpulkan dari simulasi.
+          </p>
+        </article>
+      </section>
+      <footer>
+        NusaIT &nbsp; / &nbsp; Enterprise Infrastructure Lab <span>Data simulasi · Sesi lokal</span>
+      </footer>
+    </main>
+    <dialog>
+      <h2>Ulangi lab?</h2>
+      <p>
+        Log, progres latihan dan hasil impor di tab ini akan dihapus. Berkas di komputer tetap
+        tersimpan.
+      </p>
+      <form method="dialog" class="actions">
+        <button class="outline" value="no">Batal</button
+        ><button class="primary" value="yes">Ulangi lab</button>
+      </form>
+    </dialog>
+  </body>
+</html>

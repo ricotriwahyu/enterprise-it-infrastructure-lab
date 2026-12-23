@@ -1,0 +1,17 @@
+name: nusait
+services:
+  portal:
+    image: nginxinc/nginx-unprivileged:1.28-alpine
+    restart: unless-stopped
+    ports:
+      - "${LAB_IP:-127.0.0.1}:8080:8080"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./web:/usr/share/nginx/html/web:ro
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ | grep -q '<title>NusaIT'"]
+      interval: 15s
+      timeout: 4s
+      retries: 3

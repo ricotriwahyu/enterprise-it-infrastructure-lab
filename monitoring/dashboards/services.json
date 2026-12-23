@@ -1,0 +1,28 @@
+{
+  "title": "NusaIT · Service checks",
+  "uid": "nusait-services",
+  "schemaVersion": 39,
+  "refresh": "15s",
+  "time": {"from": "now-30m", "to": "now"},
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Latest probe · 1 = pass, 0 = fail",
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 6},
+      "datasource": {"type": "prometheus", "uid": "nusait-prom"},
+      "targets": [{"refId": "A", "expr": "probe_success{job=\"nusait\"}", "instant": true, "legendFormat": "{{instance}}"}],
+      "fieldConfig": {"defaults": {"thresholds": {"mode": "absolute", "steps": [{"color":"red","value":null},{"color":"green","value":1}]}}, "overrides": []}
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Check duration (seconds)",
+      "gridPos": {"x": 0, "y": 6, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "nusait-prom"},
+      "targets": [{"refId": "A", "expr": "probe_duration_seconds{job=\"nusait\"}", "legendFormat": "{{instance}}"}]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Successful probes (%) · last 5 min",
+      "gridPos": {"x": 12, "y": 6, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "nusait-prom"},
+      "targets": [{"refId": "A", "expr": "100 * avg_over_time(probe_success{job=\"nusait\"}[5m])", "legendFormat": "{{instance}}"}]
+    }
+  ]
+}
